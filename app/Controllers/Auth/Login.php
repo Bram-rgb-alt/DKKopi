@@ -14,9 +14,10 @@ class Login extends BaseController
     {
         $session = session();
         $rules = [
-            'email' => 'required|valid_email',
+            'email'    => 'required|valid_email',
             'password' => 'required'
         ];
+
         if (! $this->validate($rules)) {
             return redirect()->back()->withInput()->with('error', 'Periksa kembali input.');
         }
@@ -32,7 +33,6 @@ class Login extends BaseController
             return redirect()->back()->withInput()->with('error', 'Akun tidak aktif.');
         }
 
-        // set session
         $session->set([
             'isLoggedIn' => true,
             'user_id'    => $user['id'],
@@ -40,18 +40,12 @@ class Login extends BaseController
             'email'      => $user['email'],
             'role'       => $user['role']
         ]);
-
-        // redirect sesuai role
-        if ($user['role'] === 'admin') {
-            return redirect()->to('/admin');
-        } else {
-            return redirect()->to('/dashboard');
-        }
+        return redirect()->to($user['role'] === 'admin' ? '/admin' : '/dashboard');
     }
 
     public function logout()
     {
         session()->destroy();
-        return redirect()->to('/login')->with('success','Berhasil logout.');
+        return redirect()->to('/login')->with('success', 'Berhasil logout.');
     }
 }

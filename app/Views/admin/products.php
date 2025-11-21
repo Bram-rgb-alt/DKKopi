@@ -24,6 +24,7 @@
             <td>
                 <a href="/admin/products/delete/<?= $p['id'] ?>" class="btn btn-sm btn-danger"
                     onclick="return confirm('Hapus produk?')">Hapus</a>
+                <a href="/admin/products/edit/<?= $p['id'] ?>" class="btn btn-sm btn-primary">Edit</a>
             </td>
         </tr>
         <?php endforeach; ?>

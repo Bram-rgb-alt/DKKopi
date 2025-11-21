@@ -11,9 +11,16 @@
     <?php else: ?>
     <?php foreach($products as $p): ?>
     <div class="col-md-3 mb-4">
-        <div class="card h-100 shadow-sm">
-            <img src="/<?= $p['image'] ?: 'assets/images/no-image.png' ?>" class="card-img-top"
-                style="height:220px; object-fit:cover;">
+        <div class="card h-100 shadow-lg border-0 rounded-4 hover-zoom">
+            <?php 
+                        // Ambil path gambar dari database
+                        $imgPath = !empty($p['image']) ? base_url($p['image']) : base_url('assets/images/no-image.png');
+                    ?>
+            <img src="<?= $imgPath ?>" alt="<?= esc($p['name']) ?>" class="card-img-top rounded-top-4"
+                style="height: 220px; object-fit: cover;">
+
+
+
             <div class="card-body d-flex flex-column text-center">
                 <h6 class="card-title mb-1"><?= esc($p['name']) ?></h6>
                 <p class="text-muted small mb-2">Rp <?= number_format($p['price'], 0, ',', '.') ?></p>

@@ -12,6 +12,6 @@ class Home extends BaseController
             'title' => 'Beranda | DKKopi',
             'products' => $productModel->findAll()
         ];
-        return view('shop/home', $data);
+        return view('user/dashboard', $data);
     }
 }

@@ -70,6 +70,17 @@ $routes->group('', ['filter' => 'auth'], function($routes){
     $routes->post('checkout/process', 'Shop\Checkout::process');
 });
 
+$routes->group('shop', function ($routes) {
+    // Route untuk menampilkan halaman checkout (GET)
+    $routes->get('checkout', 'Shop\Checkout::index'); 
+    
+    // Route untuk memproses pesanan / mendapatkan Snap Token (POST)
+    $routes->post('checkout/process', 'Shop\Checkout::process');
+});
+
+// Route untuk status pesanan (dipanggil setelah Midtrans sukses)
+$routes->get('orders/status/(:num)', 'Orders::status/$1');
+
 
 // =========================
 // HALAMAN PRODUK

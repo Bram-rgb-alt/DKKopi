@@ -12,7 +12,7 @@ class OrderModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields = ['user_id', 'total', 'status', 'address', 'payment_method'];    protected bool $allowEmptyInserts = false;
+    protected $allowedFields = ['user_id', 'total', 'status', 'address', 'payment_method', 'snap_token'];    protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
 
     protected array $casts = [];

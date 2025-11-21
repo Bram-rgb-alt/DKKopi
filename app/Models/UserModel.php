@@ -22,15 +22,23 @@ class UserModel extends Model
     protected array $castHandlers = [];
 
     // Dates
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
     protected $deletedField  = 'deleted_at';
 
     // Validation
-    protected $validationRules      = [];
-    protected $validationMessages   = [];
+    protected $validationRules = [
+        'username' => 'required|min_length[3]|max_length[100]',
+        'email'    => 'required|valid_email|is_unique[users.email]',
+        'password_hash' => 'required|min_length[6]',
+    ];    
+    protected $validationMessages = [
+        'email' => [
+            'is_unique' => 'Email sudah terdaftar.'
+        ]
+    ];
     protected $skipValidation       = false;
     protected $cleanValidationRules = true;
 

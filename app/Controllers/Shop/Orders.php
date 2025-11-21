@@ -66,4 +66,6 @@ class Orders extends BaseController
         $orderModel->update($id, ['status' => 'completed']);
         return redirect()->to('/orders')->with('success', 'Pesanan berhasil dikonfirmasi selesai.');
     }
+
+
 }
